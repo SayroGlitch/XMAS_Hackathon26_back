@@ -1,0 +1,53 @@
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?Set an SA password}
+    ports:
+      - "127.0.0.1:${DB_PORT:-1433}:1433"
+    volumes:
+      - sql-data:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", 'SQLCMDPASSWORD="$$MSSQL_SA_PASSWORD" /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -Q "SELECT 1" -b']
+      interval: 5s
+      timeout: 4s
+      retries: 30
+      start_period: 20s
+  init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      sql:
+        condition: service_healthy
+    environment:
+      SQLCMDPASSWORD: ${MSSQL_SA_PASSWORD}
+      DB_NAME: ${DB_NAME:-VolnetDB}
+      DB_USERNAME: ${DB_USERNAME:-volnet}
+      DB_PASSWORD: ${DB_PASSWORD:?Set a separate app password}
+    volumes:
+      - ./docker:/init:ro
+    entrypoint: ["bash", "/init/init.sh"]
+  backend:
+    build: .
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    environment:
+      DB_HOST: sql
+      DB_PORT: 1433
+      DB_USERNAME: ${DB_USERNAME:-volnet}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME:-VolnetDB}
+      DB_TRUST_CERT: "true"
+      JWT_SECRET: ${JWT_SECRET:?Set a random signing secret}
+      JWT_ACCESS_EXPIRATION: ${JWT_ACCESS_EXPIRATION:-PT15M}
+      JWT_REFRESH_EXPIRATION: ${JWT_REFRESH_EXPIRATION:-P14D}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:8081}
+      APP_TIME_ZONE: ${APP_TIME_ZONE:-Europe/Chisinau}
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      VOLNET_SEED_PASSWORD: ${VOLNET_SEED_PASSWORD:-}
+volumes:
+  sql-data:

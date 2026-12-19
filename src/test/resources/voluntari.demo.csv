@@ -1,0 +1,8 @@
+Marca temporală,Nume complet,Email,Telefon,Vârsta,Disponibilitate,Post preferat,Mărime tricou,Observații
+2026-11-01 10:00,Test A,A@example.invalid,060 000 001,20,sat morning,Logistică,M,
+2026-11-02 10:00,Test A,a@example.invalid,,20,sâmbătă 12-16,Logistică,M,am schimbat disponibilitatea
+2026-11-02 11:00,Test B,,060 000 002,21,суббота утро,Info-point,S,
+2026-11-03 11:00,Test B,b@example.invalid,+37360000002,21,Sunday 12:00-18:00,Info-point,S,
+2026-11-03 12:00,Test C,,,22,depinde,,L,
+2026-11-03 12:01,Test D,,,23,vineri seara,,L,
+2026-11-03 12:02,Test E,e@example.invalid,,24,duminică 20-23,,M,

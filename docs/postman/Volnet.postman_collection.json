@@ -1,0 +1,1340 @@
+{
+  "info": {
+    "name": "VOLNET v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api/v1"
+    },
+    {
+      "key": "accessToken",
+      "value": ""
+    },
+    {
+      "key": "refreshToken",
+      "value": ""
+    },
+    {
+      "key": "email",
+      "value": "organizer@example.invalid"
+    },
+    {
+      "key": "password",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": "1"
+    },
+    {
+      "key": "memberId",
+      "value": "1"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{accessToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "attendance-controller",
+      "item": [
+        {
+          "name": "PUT /assignments/{{id}}/rating",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/assignments/{{id}}/rating",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"score\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT /assignments/{{id}}/attendance",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/assignments/{{id}}/attendance",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"PRESENT\",\n  \"checkIn\": \"2099-12-19T06:30:00Z\",\n  \"checkOut\": \"2099-12-19T10:00:00Z\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /events/{{id}}/feedback",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events/{{id}}/feedback",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"score\": 1,\n  \"comments\": \"Demo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /assignments/{{id}}/check-out",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/assignments/{{id}}/check-out",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /assignments/{{id}}/check-in",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/assignments/{{id}}/check-in",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /public/events/{{id}}/schedule",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/public/events/{{id}}/schedule",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "GET /me/attendance",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/me/attendance",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /events/{{id}}/statistics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{id}}/statistics",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /events/{{id}}/reports/attendance",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{id}}/reports/attendance",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /events/{{id}}/attendance",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{id}}/attendance",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "auth-controller",
+      "item": [
+        {
+          "name": "POST /me/deactivate",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/me/deactivate",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /auth/reset-password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/reset-password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"Demo\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/register",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/register",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"displayName\": \"Alex Demo\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/refresh",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/refresh",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const t = pm.response.json().data;",
+                  "  pm.environment.set('accessToken', t.accessToken);",
+                  "  pm.environment.set('refreshToken', t.refreshToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/logout",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/logout",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /auth/login",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/login",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const t = pm.response.json().data;",
+                  "  pm.environment.set('accessToken', t.accessToken);",
+                  "  pm.environment.set('refreshToken', t.refreshToken);",
+                  "}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/forgot-password",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/auth/forgot-password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /me",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/me",
+            "header": []
+          }
+        },
+        {
+          "name": "PATCH /me",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/me",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"displayName\": \"Alex Demo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH /auth/change-password",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/auth/change-password",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"Demo\",\n  \"password\": \"{{password}}\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "change-controller",
+      "item": [
+        {
+          "name": "GET /requests",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/requests",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /requests",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/requests",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"eventId\": 1,\n  \"kind\": \"SWAP\",\n  \"reason\": \"Demo\",\n  \"assignmentId\": 1,\n  \"otherId\": 1,\n  \"candidateId\": 1,\n  \"confirmed\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /requests/{{id}}/decision",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/requests/{{id}}/decision",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"approve\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /requests/{{id}}/confirm",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/requests/{{id}}/confirm",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /requests/{{id}}/cancel",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/requests/{{id}}/cancel",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /requests/{{id}}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/requests/{{id}}",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "event-controller",
+      "item": [
+        {
+          "name": "GET /events",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /events",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orgId\": 1,\n  \"title\": \"Volunteer weekend\",\n  \"description\": \"Demo\",\n  \"location\": \"Demo\",\n  \"imageUrl\": \"Demo\",\n  \"zone\": \"Europe/Chisinau\",\n  \"starts\": \"2099-12-19T00:00:00Z\",\n  \"ends\": \"2099-12-21T00:00:00Z\",\n  \"deadline\": \"2099-12-18T00:00:00Z\",\n  \"visibility\": \"PUBLIC\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /events/{{id}}/start",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events/{{id}}/start",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /events/{{id}}/shifts",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{id}}/shifts",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /events/{{id}}/shifts",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events/{{id}}/shifts",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"Demo\",\n  \"positionName\": \"Demo\",\n  \"starts\": \"2099-12-19T00:00:00Z\",\n  \"ends\": \"2099-12-21T00:00:00Z\",\n  \"minimum\": 1,\n  \"maximum\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /events/{{id}}/publish",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events/{{id}}/publish",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /events/{{id}}/coordinators",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{id}}/coordinators",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /events/{{id}}/coordinators",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events/{{id}}/coordinators",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"memberId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /events/{{id}}/complete",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events/{{id}}/complete",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /events/{{id}}/cancel",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events/{{id}}/cancel",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /shifts/{{id}}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/shifts/{{id}}",
+            "header": []
+          }
+        },
+        {
+          "name": "DELETE /shifts/{{id}}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/shifts/{{id}}",
+            "header": []
+          }
+        },
+        {
+          "name": "PATCH /shifts/{{id}}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/shifts/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"code\": \"Demo\",\n  \"positionName\": \"Demo\",\n  \"starts\": \"2099-12-19T00:00:00Z\",\n  \"ends\": \"2099-12-21T00:00:00Z\",\n  \"minimum\": 1,\n  \"maximum\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /events/{{id}}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{id}}",
+            "header": []
+          }
+        },
+        {
+          "name": "DELETE /events/{{id}}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/events/{{id}}",
+            "header": []
+          }
+        },
+        {
+          "name": "PATCH /events/{{id}}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/events/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orgId\": 1,\n  \"title\": \"Volunteer weekend\",\n  \"description\": \"Demo\",\n  \"location\": \"Demo\",\n  \"imageUrl\": \"Demo\",\n  \"zone\": \"Europe/Chisinau\",\n  \"starts\": \"2099-12-19T00:00:00Z\",\n  \"ends\": \"2099-12-21T00:00:00Z\",\n  \"deadline\": \"2099-12-18T00:00:00Z\",\n  \"visibility\": \"PUBLIC\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /shifts/{{id}}/affected",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/shifts/{{id}}/affected",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /public/events",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/public/events",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "GET /public/events/{{id}}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/public/events/{{id}}",
+            "header": [],
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "DELETE /events/{{id}}/coordinators/{{memberId}}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/events/{{id}}/coordinators/{{memberId}}",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "import-controller",
+      "item": [
+        {
+          "name": "POST /events/{{id}}/imports",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events/{{id}}/imports",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /events/{{id}}/imports/preview",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events/{{id}}/imports/preview",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /imports/{{id}}/report",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/imports/{{id}}/report",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "organization-controller",
+      "item": [
+        {
+          "name": "PUT /applications/{{id}}/imported-availability",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/applications/{{id}}/imported-availability",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"availability\": \"sat morning\",\n  \"preference\": \"Demo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /organizations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/organizations",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /organizations",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/organizations",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo\",\n  \"lateHours\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /organizations/{{id}}/members",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/organizations/{{id}}/members",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /organizations/{{id}}/members",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/organizations/{{id}}/members",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"role\": \"VOLUNTEER\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH /volunteers/{{id}}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/volunteers/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"displayName\": \"Alex Demo\",\n  \"active\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /organizations/{{id}}",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/organizations/{{id}}",
+            "header": []
+          }
+        },
+        {
+          "name": "PATCH /organizations/{{id}}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/organizations/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo\",\n  \"lateHours\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /organizations/{{id}}/volunteers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/organizations/{{id}}/volunteers",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /organizations/{{id}}/statistics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/organizations/{{id}}/statistics",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /events/{{id}}/volunteers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{id}}/volunteers",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "participation-controller",
+      "item": [
+        {
+          "name": "PUT /applications/{{id}}/availability",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/applications/{{id}}/availability",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"availability\": \"sat morning\",\n  \"preference\": \"Demo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /invitations/{{id}}/decline",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/invitations/{{id}}/decline",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /invitations/{{id}}/accept",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/invitations/{{id}}/accept",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"availability\": \"sat morning\",\n  \"preference\": \"Demo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /events/{{id}}/invitations",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events/{{id}}/invitations",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"profileId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /events/{{id}}/applications",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{id}}/applications",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /events/{{id}}/applications",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events/{{id}}/applications",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"availability\": \"sat morning\",\n  \"preference\": \"Demo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /applications/{{id}}/withdraw",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/applications/{{id}}/withdraw",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reason\": \"Demo\",\n  \"confirmed\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /applications/{{id}}/waitlist",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/applications/{{id}}/waitlist",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /applications/{{id}}/reject",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/applications/{{id}}/reject",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /applications/{{id}}/approve",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/applications/{{id}}/approve",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /me/invitations",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/me/invitations",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /me/applications",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/me/applications",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "schedule-controller",
+      "item": [
+        {
+          "name": "POST /events/{{id}}/schedule/publish",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events/{{id}}/schedule/publish",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /events/{{id}}/schedule/confirm",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events/{{id}}/schedule/confirm",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"versionId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /events/{{id}}/assignments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{id}}/assignments",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /events/{{id}}/assignments",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events/{{id}}/assignments",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shiftId\": 1,\n  \"profileId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /events/{{id}}/assignments/generate",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/events/{{id}}/assignments/generate",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /assignments/{{id}}/unlock",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/assignments/{{id}}/unlock",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /assignments/{{id}}/lock",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/assignments/{{id}}/lock",
+            "header": []
+          }
+        },
+        {
+          "name": "DELETE /assignments/{{id}}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/assignments/{{id}}",
+            "header": []
+          }
+        },
+        {
+          "name": "PATCH /assignments/{{id}}",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/assignments/{{id}}",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shiftId\": 1,\n  \"profileId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /shifts/{{id}}/candidates",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/shifts/{{id}}/candidates",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /me/calendar",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/me/calendar",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /me/assignments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/me/assignments",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /events/{{id}}/reports/coverage",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{id}}/reports/coverage",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /events/{{id}}/coverage",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{id}}/coverage",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "standing-controller",
+      "item": [
+        {
+          "name": "POST /memberships/{{id}}/unban",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/memberships/{{id}}/unban",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /memberships/{{id}}/reset-penalties",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/memberships/{{id}}/reset-penalties",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /memberships/{{id}}/penalties",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/memberships/{{id}}/penalties",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"incident\": \"Demo\",\n  \"reason\": \"Demo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /memberships/{{id}}/ban",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/memberships/{{id}}/ban",
+            "header": []
+          }
+        },
+        {
+          "name": "PATCH /memberships/{{id}}/chances",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/memberships/{{id}}/chances",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"chances\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "PATCH /me/notifications/{{id}}/read",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/me/notifications/{{id}}/read",
+            "header": []
+          }
+        },
+        {
+          "name": "PATCH /me/notifications/read-all",
+          "request": {
+            "method": "PATCH",
+            "url": "{{baseUrl}}/me/notifications/read-all",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /me/statistics",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/me/statistics",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /me/rewards",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/me/rewards",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /me/ratings",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/me/ratings",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /me/penalties",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/me/penalties",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /me/notifications",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/me/notifications",
+            "header": []
+          }
+        },
+        {
+          "name": "DELETE /penalties/{{id}}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/penalties/{{id}}",
+            "header": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "trial-controller",
+      "item": [
+        {
+          "name": "POST /trial-requests/{{id}}/reject",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/trial-requests/{{id}}/reject",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /trial-requests/{{id}}/approve",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/trial-requests/{{id}}/approve",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /trial-accounts/{{id}}/validate",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/trial-accounts/{{id}}/validate",
+            "header": []
+          }
+        },
+        {
+          "name": "POST /public/trial-requests/track",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/public/trial-requests/track",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"Demo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /public/events/{{id}}/trial-requests",
+          "request": {
+            "method": "POST",
+            "url": "{{baseUrl}}/public/events/{{id}}/trial-requests",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account\": {\n    \"email\": \"{{email}}\",\n    \"displayName\": \"Alex Demo\",\n    \"password\": \"{{password}}\"\n  },\n  \"availability\": {\n    \"availability\": \"sat morning\",\n    \"preference\": \"Demo\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /me/trial",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/me/trial",
+            "header": []
+          }
+        },
+        {
+          "name": "GET /events/{{id}}/trial-requests",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/events/{{id}}/trial-requests",
+            "header": []
+          }
+        },
+        {
+          "name": "DELETE /trial-accounts/{{id}}",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/trial-accounts/{{id}}",
+            "header": []
+          }
+        }
+      ]
+    }
+  ]
+}
