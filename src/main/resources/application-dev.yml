@@ -1,1 +1,11 @@
+spring:
+  config:
+    import: "optional:file:./.env[.properties]"
+  datasource:
+    username: ""
+    password: ""
+
+volnet:
+  db-auth: ActiveDirectoryDefault
+
 logging.level.com.volnet.backend: DEBUG

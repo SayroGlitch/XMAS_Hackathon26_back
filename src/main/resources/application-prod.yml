@@ -1,3 +1,6 @@
+volnet:
+  db-auth: ActiveDirectoryServicePrincipal
+
 springdoc:
   swagger-ui.enabled: false
   api-docs.enabled: false

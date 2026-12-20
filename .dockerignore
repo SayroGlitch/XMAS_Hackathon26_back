@@ -4,4 +4,12 @@
 !.mvn/
 !.mvn/**
 !src/
-!src/**
+!src/main/
+!src/main/**
+**/.env
+**/.env.*
+**/application-local.*
+**/application-secrets.*
+**/*.pfx
+**/*.p12
+**/*.key

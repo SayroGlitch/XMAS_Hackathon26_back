@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+volnet:
+  db-auth: SqlPassword

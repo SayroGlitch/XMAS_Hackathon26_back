@@ -37,10 +37,12 @@ build/
 
 # Environment variables
 .env
-.env.local
+.env.*
+!.env.example
 
 # Private configuration
 application-local.yml
+application-secrets.yml
 application-local.properties
 
 # Logs
