@@ -67,7 +67,7 @@ management:
       show-details: never
       show-components: never
       probes:
-        enabled: false
+        enabled: true
 
 logging:
   level:

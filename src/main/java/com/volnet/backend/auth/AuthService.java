@@ -42,6 +42,9 @@ public class AuthService {
     @Value("${volnet.refresh}")
     Duration refresh;
 
+    @Value("${VOLNET_MAIL_FROM:}")
+    String from = "";
+
     public record Registration(
             @NotBlank @Email @Size(max = 254) String email,
             @NotBlank @Size(max = 120) String displayName,
@@ -196,6 +199,7 @@ public class AuthService {
                                     digest(code),
                                     db.now().plusSeconds(900));
                             var msg = new SimpleMailMessage();
+                            if (!from.isBlank()) msg.setFrom(from);
                             msg.setTo(a.getEmail());
                             msg.setSubject("VOLNET recovery");
                             msg.setText(

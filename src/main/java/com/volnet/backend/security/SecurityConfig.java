@@ -9,6 +9,8 @@ import com.volnet.backend.exception.Errors;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.*;
+import org.springframework.core.env.Environment;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -77,6 +79,7 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain filter(
             HttpSecurity http,
+            Environment environment,
             tools.jackson.databind.ObjectMapper json,
             @Value("${volnet.origins}") List<String> origins)
             throws Exception {
@@ -98,24 +101,25 @@ public class SecurityConfig {
         return http.csrf(c -> c.disable())
                 .cors(c -> c.configurationSource(r -> cors))
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(
-                        a ->
-                                a.requestMatchers(
-                                                "/api/v1/public/**",
-                                                "/api/v1/auth/register",
-                                                "/api/v1/auth/login",
-                                                "/api/v1/auth/refresh",
-                                                "/api/v1/auth/forgot-password",
-                                                "/api/v1/auth/reset-password",
-                                                "/swagger-ui/**",
-                                                "/v3/api-docs/**",
-                                                "/actuator/health",
-                                                "/livez")
-                                        .permitAll()
-                                        .requestMatchers("/api/v1/**")
-                                        .authenticated()
-                                        .anyRequest()
-                                        .denyAll())
+                .authorizeHttpRequests(a -> {
+                    a.requestMatchers(HttpMethod.GET, "/", "/actuator/health",
+                            "/actuator/health/liveness", "/livez").permitAll();
+                    if (environment.matchesProfiles("dev", "test")
+                            && !environment.matchesProfiles("prod")) {
+                        a.requestMatchers(HttpMethod.GET, "/swagger-ui.html", "/swagger-ui/**",
+                                "/v3/api-docs", "/v3/api-docs/**").permitAll();
+                    }
+                    a.requestMatchers(
+                                    "/api/v1/public/**",
+                                    "/api/v1/auth/register",
+                                    "/api/v1/auth/login",
+                                    "/api/v1/auth/refresh",
+                                    "/api/v1/auth/forgot-password",
+                                    "/api/v1/auth/reset-password")
+                            .permitAll()
+                            .requestMatchers("/api/v1/**").authenticated()
+                            .anyRequest().denyAll();
+                })
                 .exceptionHandling(e -> e.authenticationEntryPoint(unauthorized))
                 .oauth2ResourceServer(o -> o.jwt(j -> {}).authenticationEntryPoint(unauthorized))
                 .build();

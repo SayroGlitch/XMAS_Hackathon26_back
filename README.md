@@ -14,9 +14,11 @@ $env:AZURE_TOKEN_CREDENTIALS = 'AzureCliCredential'
 .\mvnw.cmd spring-boot:run
 ```
 
-The dev profile imports `.env` as Java properties. Select dev outside that file. Environment variables override imported values. Flyway applies pending migrations before Hibernate validates mappings. For the first connection to a shared database, inspect its schema and migration history before starting.
+The dev profile imports `.env` as Java properties. The repository's external `config/application.yml` selects dev as the default when launched from the project root. It is excluded from the JAR and Docker image. Explicit profiles take precedence. Environment variables override imported values. Flyway applies pending migrations before Hibernate validates mappings. For the first connection to a shared database, inspect its schema and migration history before starting.
 
-Visit [liveness](http://localhost:8080/livez), [health](http://localhost:8080/actuator/health) and [development Swagger](http://localhost:8080/swagger-ui/index.html). Neither health check tests SQL connectivity. Enable a one-time database check with `--volnet.database-check=true` as an application argument.
+In IntelliJ open **Run → Edit Configurations → BackendApplication**. Set the working directory to `$PROJECT_DIR$`, select **Active profiles** `dev` or set `SPRING_PROFILES_ACTIVE=dev` in Environment variables, and set `AZURE_TOKEN_CREDENTIALS=AzureCliCredential`. If the log mentions fallback to `dev`, the repository default has loaded. Fallback to `default` indicates a missing profile and usually a different working directory. Stop any existing Maven run on 8080 before launching another instance.
+
+Visit the [preview](http://localhost:8080/), [liveness](http://localhost:8080/actuator/health/liveness), [health](http://localhost:8080/actuator/health) and [development Swagger](http://localhost:8080/swagger-ui.html). Render can continue using `/livez`. The public health checks do not query SQL. Enable a one-time database check with `--volnet.database-check=true` as an application argument.
 
 ## Build and test
 
@@ -29,6 +31,8 @@ Use the Docker runtime, repository root as context, `./Dockerfile` and health pa
 The image uses Java 21, Serial GC and a 55% heap ceiling to reserve native memory. Allow the service's outbound addresses through the Azure SQL firewall before startup. A paused database can delay startup while Flyway or Hibernate connects. See [Render and Azure instructions](docs/AZURE_SQL_SETUP.md) for the complete procedure. Local Docker Compose is independent of Render.
 
 ## Project guides
+
+- [Release checklist and demo rehearsal](docs/RELEASE.md)
 
 - [API](docs/API.md) and [Expo integration](docs/FRONTEND_INTEGRATION.md)
 - [Schema](docs/DATABASE.md), [relationships](docs/ERD.md) and [business rules](docs/BUSINESS_RULES.md)

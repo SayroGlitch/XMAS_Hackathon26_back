@@ -30,7 +30,8 @@ public class OpenApiConfig {
                 api.getPaths()
                         .forEach(
                                 (path, item) -> {
-                                    if (!path.startsWith("/api/v1/public/")
+                                    if (path.startsWith("/api/v1/")
+                                            && !path.startsWith("/api/v1/public/")
                                             && !path.matches(
                                                     "/api/v1/auth/(register|login|refresh|forgot-password|reset-password)"))
                                         item.readOperations()

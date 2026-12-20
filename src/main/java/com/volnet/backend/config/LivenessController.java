@@ -13,6 +13,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class LivenessController {
     private final ApplicationAvailability availability;
 
+    @GetMapping("/")
+    Map<String, String> preview() {
+        return Map.of("application", "Volnet Backend", "status", "Running");
+    }
+
     @GetMapping("/livez")
     ResponseEntity<Map<String, String>> liveness() {
         boolean live = availability.getLivenessState() == LivenessState.CORRECT;

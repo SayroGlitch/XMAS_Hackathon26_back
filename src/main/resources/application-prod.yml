@@ -1,3 +1,15 @@
+spring:
+  mail:
+    properties:
+      mail.smtp:
+        auth: true
+        starttls.enable: true
+        starttls.required: true
+        ssl.checkserveridentity: true
+        connectiontimeout: 5000
+        timeout: 5000
+        writetimeout: 5000
+
 volnet:
   db-auth: ActiveDirectoryServicePrincipal
 

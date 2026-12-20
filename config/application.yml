@@ -1,0 +1,4 @@
+# Local IDE and Maven launches from the repository root. Excluded from the JAR and image.
+spring:
+  profiles:
+    default: dev
